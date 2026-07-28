@@ -1,0 +1,145 @@
+{
+  "actors": [
+    {
+      "name": "Brahmanandam",
+      "slug": "brahmanandam",
+      "profile_image_url": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150&auto=format&fit=crop&q=80",
+      "popularity_score": 100
+    },
+    {
+      "name": "Sunil",
+      "slug": "sunil",
+      "profile_image_url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80",
+      "popularity_score": 85
+    },
+    {
+      "name": "MS Narayana",
+      "slug": "ms-narayana",
+      "profile_image_url": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80",
+      "popularity_score": 90
+    },
+    {
+      "name": "Vennela Kishore",
+      "slug": "vennela-kishore",
+      "profile_image_url": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&auto=format&fit=crop&q=80",
+      "popularity_score": 80
+    },
+    {
+      "name": "Ali",
+      "slug": "ali",
+      "profile_image_url": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=150&auto=format&fit=crop&q=80",
+      "popularity_score": 75
+    }
+  ],
+  "emotions": [
+    {
+      "name": "Shocked",
+      "slug": "shocked"
+    },
+    {
+      "name": "Frustrated",
+      "slug": "frustrated"
+    },
+    {
+      "name": "Sarcastic",
+      "slug": "sarcastic"
+    },
+    {
+      "name": "Confused",
+      "slug": "confused"
+    },
+    {
+      "name": "Mass",
+      "slug": "mass"
+    }
+  ],
+  "templates": [
+    {
+      "title": "Brahmanandam Shocked / Devuda",
+      "local_path": "templates/brahmi_shocked.jpg",
+      "fallback_url": "https://images.unsplash.com/photo-1618336753974-aae8e04506aa?w=800&auto=format&fit=crop&q=80",
+      "movie_name": "Ready",
+      "dialogue": "Devuda! Orey devuda!",
+      "tags": ["shocked", "brahmanandam", "devuda", "funny"],
+      "actors": ["Brahmanandam"],
+      "emotions": ["Shocked"],
+      "popularity_score": 98
+    },
+    {
+      "title": "Sunil Sarcastic Smile / Em Cheptiri",
+      "local_path": "templates/sunil_sarcastic.jpg",
+      "fallback_url": "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=800&auto=format&fit=crop&q=80",
+      "movie_name": "Sontham",
+      "dialogue": "Aha! Em cheptiri em cheptiri! Kadha asalu!",
+      "tags": ["sarcastic", "sunil", "sontham", "smile"],
+      "actors": ["Sunil"],
+      "emotions": ["Sarcastic"],
+      "popularity_score": 95
+    },
+    {
+      "title": "MS Narayana Confused / Class Teacher",
+      "local_path": "templates/ms_confused.jpg",
+      "fallback_url": "https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?w=800&auto=format&fit=crop&q=80",
+      "movie_name": "Dookudu",
+      "dialogue": "Nenu class test pedithe.. meeru exam raasara?",
+      "tags": ["confused", "ms narayana", "dookudu", "class"],
+      "actors": ["MS Narayana"],
+      "emotions": ["Confused"],
+      "popularity_score": 92
+    },
+    {
+      "title": "Brahmanandam Frustrated / Ee Vedhavalatho Vedaleka",
+      "local_path": "templates/brahmi_frustrated.jpg",
+      "fallback_url": "https://images.unsplash.com/photo-1594744803329-e58b31de215f?w=800&auto=format&fit=crop&q=80",
+      "movie_name": "Manmadhudu",
+      "dialogue": "Naavalla kavatledhu sir, ee vedhavalatho nenu vegalenu!",
+      "tags": ["frustrated", "brahmanandam", "manmadhudu", "angry"],
+      "actors": ["Brahmanandam"],
+      "emotions": ["Frustrated"],
+      "popularity_score": 96
+    },
+    {
+      "title": "Vennela Kishore Mass Entry",
+      "local_path": "templates/kishore_mass.jpg",
+      "fallback_url": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=800&auto=format&fit=crop&q=80",
+      "movie_name": "Geetha Govindam",
+      "dialogue": "Entry adhiripondhi, performance dheddharipovala!",
+      "tags": ["mass", "vennela kishore", "attitude", "entry"],
+      "actors": ["Vennela Kishore"],
+      "emotions": ["Mass"],
+      "popularity_score": 88
+    }
+  ],
+  "soundboard_clips": [
+    {
+      "title": "Devuda! Brahmanandam",
+      "local_path": "audio/devuda.mp3",
+      "fallback_url": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
+      "dialogue": "Devuda! Orey devuda!",
+      "movie_name": "Ready",
+      "actor": "Brahmanandam",
+      "tags": ["shocked", "brahmanandam", "devuda"],
+      "popularity_score": 97
+    },
+    {
+      "title": "Rey Rey! Sunil",
+      "local_path": "audio/rey_rey.mp3",
+      "fallback_url": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3",
+      "dialogue": "Rey Rey Rey! Apara apara!",
+      "movie_name": "Sontham",
+      "actor": "Sunil",
+      "tags": ["sarcastic", "sunil", "warning"],
+      "popularity_score": 93
+    },
+    {
+      "title": "Em Matladutunnaru ra? MS Narayana",
+      "local_path": "audio/em_matladutunnaru.mp3",
+      "fallback_url": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3",
+      "dialogue": "Em matladutunnaru ra? Narakam lo gunde kayalu kosesi vundipovali!",
+      "movie_name": "Dookudu",
+      "actor": "MS Narayana",
+      "tags": ["confused", "ms narayana", "question"],
+      "popularity_score": 95
+    }
+  ]
+}
