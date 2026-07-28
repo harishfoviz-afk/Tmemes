@@ -143,12 +143,12 @@ alter table public.community_memes enable row level security;
 alter table public.upvotes enable row level security;
 
 -- Policies: Anonymous Select/Read Access
-create policy "Allow public read on actors" on public.actors for select using (true);
+create policy "Allow public read on actors" on public.actors for select using (status = 'approved');
 create policy "Allow public read on emotions" on public.emotions for select using (true);
-create policy "Allow public read on templates" on public.templates for select using (true);
+create policy "Allow public read on templates" on public.templates for select using (status = 'approved');
 create policy "Allow public read on template_actors" on public.template_actors for select using (true);
 create policy "Allow public read on template_emotions" on public.template_emotions for select using (true);
-create policy "Allow public read on soundboard_clips" on public.soundboard_clips for select using (true);
+create policy "Allow public read on soundboard_clips" on public.soundboard_clips for select using (status = 'approved');
 create policy "Allow public read on community_memes" on public.community_memes for select using (true);
 create policy "Allow public read on upvotes" on public.upvotes for select using (true);
 
@@ -190,3 +190,24 @@ create policy "Allow Anonymous Uploads to User Exports" on storage.objects for i
 create policy "Allow Admin to manage Templates" on storage.objects for all using (auth.role() = 'service_role');
 create policy "Allow Admin to manage Audio" on storage.objects for all using (auth.role() = 'service_role');
 create policy "Allow Admin to manage User Exports" on storage.objects for all using (auth.role() = 'service_role');
+
+-- =========================================================================
+-- ADD MODERATION & STAGING QUEUES
+-- =========================================================================
+alter table public.actors 
+  add column if not exists status text not null default 'pending_review' check (status in ('pending_review', 'approved', 'rejected')),
+  add column if not exists scraped_at timestamp with time zone default now(),
+  add column if not exists approved_at timestamp with time zone,
+  add column if not exists source_url text;
+
+alter table public.templates 
+  add column if not exists status text not null default 'pending_review' check (status in ('pending_review', 'approved', 'rejected')),
+  add column if not exists scraped_at timestamp with time zone default now(),
+  add column if not exists approved_at timestamp with time zone,
+  add column if not exists source_url text;
+
+alter table public.soundboard_clips 
+  add column if not exists status text not null default 'pending_review' check (status in ('pending_review', 'approved', 'rejected')),
+  add column if not exists scraped_at timestamp with time zone default now(),
+  add column if not exists approved_at timestamp with time zone,
+  add column if not exists source_url text;

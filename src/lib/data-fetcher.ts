@@ -7,6 +7,7 @@ export async function getActors() {
     const { data, error } = await supabase
       .from('actors')
       .select('*')
+      .eq('status', 'approved')
       .order('popularity_score', { ascending: false })
 
     if (error || !data || data.length === 0) {
@@ -58,7 +59,7 @@ export async function getTemplates(searchParams?: {
       *,
       template_actors(actor_id, actors(name, slug)),
       template_emotions(emotion_id, emotions(name, slug))
-    `)
+    `).eq('status', 'approved')
 
     if (searchParams?.search) {
       query = query.textSearch('fts', searchParams.search)
@@ -153,7 +154,7 @@ export async function getTemplates(searchParams?: {
 export async function getSoundboardClips(search?: string) {
   try {
     const supabase = await createClient()
-    let query = supabase.from('soundboard_clips').select('*, actors(name)')
+    let query = supabase.from('soundboard_clips').select('*, actors(name)').eq('status', 'approved')
 
     if (search) {
       query = query.textSearch('fts', search)

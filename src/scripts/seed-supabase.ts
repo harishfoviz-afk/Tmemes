@@ -65,7 +65,7 @@ async function uploadFileToStorage(
   fallbackUrl: string
 ): Promise<string> {
   const fileName = path.basename(localFilePath)
-  const fullLocalPath = path.resolve(process.cwd(), 'data/raw', localFilePath)
+  const fullLocalPath = path.resolve(process.cwd(), 'public', localFilePath)
 
   // Try to upload local file if exists
   if (fs.existsSync(fullLocalPath)) {
@@ -99,7 +99,7 @@ async function uploadFileToStorage(
     console.log(`Uploaded successfully! Public URL: ${publicUrl}`)
     return publicUrl
   } else {
-    console.log(`Local file ${localFilePath} not found in data/raw/. Using fallback URL: ${fallbackUrl}`)
+    console.log(`Local file ${localFilePath} not found in public/. Using fallback URL: ${fallbackUrl}`)
     return fallbackUrl
   }
 }
@@ -127,7 +127,8 @@ async function seed() {
           name: act.name,
           slug: act.slug,
           profile_image_url: act.profile_image_url,
-          popularity_score: act.popularity_score
+          popularity_score: act.popularity_score,
+          status: 'approved'
         },
         { onConflict: 'name' }
       )
@@ -185,7 +186,8 @@ async function seed() {
         movie_name: temp.movie_name,
         dialogue: temp.dialogue,
         tags: temp.tags,
-        popularity_score: temp.popularity_score
+        popularity_score: temp.popularity_score,
+        status: 'approved'
       })
       .select('id')
       .single()
@@ -245,7 +247,8 @@ async function seed() {
         movie_name: clip.movie_name,
         actor_id: actorId || null,
         tags: clip.tags,
-        popularity_score: clip.popularity_score
+        popularity_score: clip.popularity_score,
+        status: 'approved'
       })
 
     if (clipError) {
