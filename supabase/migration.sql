@@ -92,19 +92,41 @@ create table if not exists public.upvotes (
 -- =========================================================================
 -- FULL-TEXT SEARCH INDEXES
 -- =========================================================================
--- Helper column for Full-Text search on templates
+-- Setup fts on templates
 alter table public.templates drop column if exists fts;
-alter table public.templates add column fts tsvector generated always as (
-    to_tsvector('english', coalesce(title, '') || ' ' || coalesce(movie_name, '') || ' ' || coalesce(dialogue, '') || ' ' || array_to_string(tags, ' '))
-) stored;
+alter table public.templates add column fts tsvector;
+
+create or replace function public.templates_update_fts()
+returns trigger as $$
+begin
+  new.fts := to_tsvector('english', coalesce(new.title, '') || ' ' || coalesce(new.movie_name, '') || ' ' || coalesce(new.dialogue, '') || ' ' || array_to_string(new.tags, ' '));
+  return new;
+end;
+$$ language plpgsql security definer;
+
+drop trigger if exists templates_fts_trigger on public.templates;
+create trigger templates_fts_trigger
+before insert or update on public.templates
+for each row execute function public.templates_update_fts();
 
 create index if not exists templates_fts_idx on public.templates using gin(fts);
 
--- Helper column for Full-Text search on soundboard clips
+-- Setup fts on soundboard clips
 alter table public.soundboard_clips drop column if exists fts;
-alter table public.soundboard_clips add column fts tsvector generated always as (
-    to_tsvector('english', coalesce(title, '') || ' ' || coalesce(movie_name, '') || ' ' || coalesce(dialogue, '') || ' ' || array_to_string(tags, ' '))
-) stored;
+alter table public.soundboard_clips add column fts tsvector;
+
+create or replace function public.soundboard_clips_update_fts()
+returns trigger as $$
+begin
+  new.fts := to_tsvector('english', coalesce(new.title, '') || ' ' || coalesce(new.movie_name, '') || ' ' || coalesce(new.dialogue, '') || ' ' || array_to_string(new.tags, ' '));
+  return new;
+end;
+$$ language plpgsql security definer;
+
+drop trigger if exists soundboard_clips_fts_trigger on public.soundboard_clips;
+create trigger soundboard_clips_fts_trigger
+before insert or update on public.soundboard_clips
+for each row execute function public.soundboard_clips_update_fts();
 
 create index if not exists soundboard_clips_fts_idx on public.soundboard_clips using gin(fts);
 
