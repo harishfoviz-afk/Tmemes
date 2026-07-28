@@ -142,7 +142,8 @@ create policy "Allow admin write on templates" on public.templates for all using
 create policy "Allow admin write on template_actors" on public.template_actors for all using (auth.role() = 'service_role');
 create policy "Allow admin write on template_emotions" on public.template_emotions for all using (auth.role() = 'service_role');
 create policy "Allow admin write on soundboard_clips" on public.soundboard_clips for all using (auth.role() = 'service_role');
-create policy "Allow admin write on community_memes" on public.community_memes for update, delete using (auth.role() = 'service_role');
+create policy "Allow admin update on community_memes" on public.community_memes for update using (auth.role() = 'service_role');
+create policy "Allow admin delete on community_memes" on public.community_memes for delete using (auth.role() = 'service_role');
 
 -- =========================================================================
 -- SUPABASE STORAGE BUCKET & POLICIES SETUP
