@@ -70,7 +70,7 @@ const DUMP_TEMPLATES = [
     actors: ['Brahmanandam'],
     emotions: ['Sarcastic'],
     popularity_score: 95,
-    fallback_url: 'https://images.unsplash.com/photo-1594744803329-e58b31de215f?w=800&auto=format&fit=crop&q=80'
+    fallback_url: 'https://upload.wikimedia.org/wikipedia/commons/2/29/Brahmanandam_2017.png'
   },
   {
     title: 'Sunil Sontham / Very Reasonable',
@@ -81,7 +81,7 @@ const DUMP_TEMPLATES = [
     actors: ['Sunil'],
     emotions: ['Sarcastic'],
     popularity_score: 90,
-    fallback_url: 'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=800&auto=format&fit=crop&q=80'
+    fallback_url: 'https://upload.wikimedia.org/wikipedia/commons/2/25/Sunil_Telugu_Film_Actor.jpg'
   },
   {
     title: 'Ali Katravalli / Devastated',
@@ -92,7 +92,7 @@ const DUMP_TEMPLATES = [
     actors: ['Ali'],
     emotions: ['Shocked'],
     popularity_score: 85,
-    fallback_url: 'https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?w=800&auto=format&fit=crop&q=80'
+    fallback_url: 'https://upload.wikimedia.org/wikipedia/commons/4/4e/Ali_at_ANR_National_Awards.jpg'
   },
   {
     title: 'Kota Srinivasa Rao / Frustrated Expression',
@@ -103,7 +103,7 @@ const DUMP_TEMPLATES = [
     actors: ['Kota Srinivasa Rao'],
     emotions: ['Frustrated'],
     popularity_score: 88,
-    fallback_url: 'https://images.unsplash.com/photo-1618336753974-aae8e04506aa?w=800&auto=format&fit=crop&q=80'
+    fallback_url: 'https://upload.wikimedia.org/wikipedia/commons/7/7c/Kota_Srinivasa_Rao_cropped.jpg'
   }
 ]
 
@@ -197,10 +197,15 @@ export async function runScraper() {
       .maybeSingle()
 
     if (existing) {
-      console.log(`Skipped existing actor: ${actor.name}`)
-      actorMap[actor.name] = existing.id
-      stats.skipped++
-      continue
+      if (existing.status === 'pending_review') {
+        console.log(`Overwriting pending actor: ${actor.name}`)
+        await supabase.from('actors').delete().eq('id', existing.id)
+      } else {
+        console.log(`Skipped existing actor: ${actor.name}`)
+        actorMap[actor.name] = existing.id
+        stats.skipped++
+        continue
+      }
     }
 
     // Download/Upload profile image
@@ -247,14 +252,19 @@ export async function runScraper() {
   for (const temp of DUMP_TEMPLATES) {
     const { data: existing } = await supabase
       .from('templates')
-      .select('id')
+      .select('id, status')
       .eq('source_url', temp.source_url)
       .maybeSingle()
 
     if (existing) {
-      console.log(`Skipped existing template: ${temp.title}`)
-      stats.skipped++
-      continue
+      if (existing.status === 'pending_review') {
+        console.log(`Overwriting pending template: ${temp.title}`)
+        await supabase.from('templates').delete().eq('id', existing.id)
+      } else {
+        console.log(`Skipped existing template: ${temp.title}`)
+        stats.skipped++
+        continue
+      }
     }
 
     const slug = temp.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')
@@ -325,14 +335,19 @@ export async function runScraper() {
   for (const clip of DUMP_AUDIO_CLIPS) {
     const { data: existing } = await supabase
       .from('soundboard_clips')
-      .select('id')
+      .select('id, status')
       .eq('source_url', clip.source_url)
       .maybeSingle()
 
     if (existing) {
-      console.log(`Skipped existing audio clip: ${clip.title}`)
-      stats.skipped++
-      continue
+      if (existing.status === 'pending_review') {
+        console.log(`Overwriting pending audio clip: ${clip.title}`)
+        await supabase.from('soundboard_clips').delete().eq('id', existing.id)
+      } else {
+        console.log(`Skipped existing audio clip: ${clip.title}`)
+        stats.skipped++
+        continue
+      }
     }
 
     const slug = clip.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')
